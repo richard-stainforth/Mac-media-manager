@@ -1,0 +1,374 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000090000000000000001 /* ShelfCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000080000000000000002 /* ShelfCore */; };
+		A10000120000000000000001 /* ShelfApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000001 /* ShelfApp.swift */; };
+		A10000120000000000000002 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000002 /* AppViewModel.swift */; };
+		A10000120000000000000003 /* MacBookmarkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000003 /* MacBookmarkStore.swift */; };
+		A10000120000000000000004 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000004 /* ContentView.swift */; };
+		A10000120000000000000005 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000005 /* SidebarView.swift */; };
+		A10000120000000000000006 /* FirstLaunchSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000006 /* FirstLaunchSetupView.swift */; };
+		A10000120000000000000007 /* InventoryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000007 /* InventoryTableView.swift */; };
+		A10000120000000000000008 /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000008 /* InspectorView.swift */; };
+		A10000120000000000000009 /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000009 /* ActivityView.swift */; };
+		A1000012000000000000000A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000011000000000000000A /* SettingsView.swift */; };
+		A1000012000000000000000B /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000011000000000000000B /* EmptyStateView.swift */; };
+		A1000012000000000000000C /* MacKeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000011000000000000000C /* MacKeychainStore.swift */; };
+		A1000012000000000000000D /* MacTrashService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000011000000000000000D /* MacTrashService.swift */; };
+		A1000012000000000000000E /* ReviewQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000011000000000000000E /* ReviewQueueView.swift */; };
+		A1000012000000000000000F /* ManualMatchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000011000000000000000F /* ManualMatchSheet.swift */; };
+		A10000120000000000000010 /* PlanDiffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000010 /* PlanDiffView.swift */; };
+		A10000120000000000000011 /* DuplicatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000011 /* DuplicatesView.swift */; };
+		A10000120000000000000012 /* TrashConfirmationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000012 /* TrashConfirmationSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000030000000000000001 /* Shelf.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shelf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000100000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000100000000000000002 /* Shelf.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Shelf.entitlements; sourceTree = "<group>"; };
+		A10000110000000000000001 /* ShelfApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfApp.swift; sourceTree = "<group>"; };
+		A10000110000000000000002 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		A10000110000000000000003 /* MacBookmarkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacBookmarkStore.swift; sourceTree = "<group>"; };
+		A10000110000000000000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A10000110000000000000005 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		A10000110000000000000006 /* FirstLaunchSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstLaunchSetupView.swift; sourceTree = "<group>"; };
+		A10000110000000000000007 /* InventoryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryTableView.swift; sourceTree = "<group>"; };
+		A10000110000000000000008 /* InspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorView.swift; sourceTree = "<group>"; };
+		A10000110000000000000009 /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
+		A1000011000000000000000A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1000011000000000000000B /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		A1000011000000000000000C /* MacKeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacKeychainStore.swift; sourceTree = "<group>"; };
+		A1000011000000000000000D /* MacTrashService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTrashService.swift; sourceTree = "<group>"; };
+		A1000011000000000000000E /* ReviewQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewQueueView.swift; sourceTree = "<group>"; };
+		A1000011000000000000000F /* ManualMatchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualMatchSheet.swift; sourceTree = "<group>"; };
+		A10000110000000000000010 /* PlanDiffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDiffView.swift; sourceTree = "<group>"; };
+		A10000110000000000000011 /* DuplicatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicatesView.swift; sourceTree = "<group>"; };
+		A10000110000000000000012 /* TrashConfirmationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashConfirmationSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000060000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000090000000000000001 /* ShelfCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000070000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A10000070000000000000006 /* AppConfig */,
+				A10000070000000000000002 /* Sources */,
+				A10000070000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000070000000000000002 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000070000000000000003 /* ShelfApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A10000070000000000000003 /* ShelfApp */ = {
+			isa = PBXGroup;
+			children = (
+				A10000110000000000000001 /* ShelfApp.swift */,
+				A10000110000000000000002 /* AppViewModel.swift */,
+				A10000070000000000000004 /* Adapters */,
+				A10000070000000000000005 /* Views */,
+			);
+			path = ShelfApp;
+			sourceTree = "<group>";
+		};
+		A10000070000000000000004 /* Adapters */ = {
+			isa = PBXGroup;
+			children = (
+				A10000110000000000000003 /* MacBookmarkStore.swift */,
+				A1000011000000000000000C /* MacKeychainStore.swift */,
+				A1000011000000000000000D /* MacTrashService.swift */,
+			);
+			path = Adapters;
+			sourceTree = "<group>";
+		};
+		A10000070000000000000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A10000110000000000000004 /* ContentView.swift */,
+				A10000110000000000000005 /* SidebarView.swift */,
+				A10000110000000000000006 /* FirstLaunchSetupView.swift */,
+				A10000110000000000000007 /* InventoryTableView.swift */,
+				A10000110000000000000008 /* InspectorView.swift */,
+				A10000110000000000000009 /* ActivityView.swift */,
+				A1000011000000000000000A /* SettingsView.swift */,
+				A1000011000000000000000B /* EmptyStateView.swift */,
+				A1000011000000000000000E /* ReviewQueueView.swift */,
+				A1000011000000000000000F /* ManualMatchSheet.swift */,
+				A10000110000000000000010 /* PlanDiffView.swift */,
+				A10000110000000000000011 /* DuplicatesView.swift */,
+				A10000110000000000000012 /* TrashConfirmationSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A10000070000000000000006 /* AppConfig */ = {
+			isa = PBXGroup;
+			children = (
+				A10000100000000000000001 /* Info.plist */,
+				A10000100000000000000002 /* Shelf.entitlements */,
+			);
+			path = AppConfig;
+			sourceTree = "<group>";
+		};
+		A10000070000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000030000000000000001 /* Shelf.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000020000000000000001 /* Shelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000050000000000000002 /* Build configuration list for PBXNativeTarget "Shelf" */;
+			buildPhases = (
+				A10000060000000000000001 /* Sources */,
+				A10000060000000000000002 /* Frameworks */,
+				A10000060000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Shelf;
+			packageProductDependencies = (
+				A10000080000000000000002 /* ShelfCore */,
+			);
+			productName = Shelf;
+			productReference = A10000030000000000000001 /* Shelf.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A10000020000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A10000050000000000000001 /* Build configuration list for PBXProject "Shelf" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000070000000000000001;
+			packageReferences = (
+				A10000080000000000000001 /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = A10000070000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000020000000000000001 /* Shelf */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000060000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000060000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000120000000000000001 /* ShelfApp.swift in Sources */,
+				A10000120000000000000002 /* AppViewModel.swift in Sources */,
+				A10000120000000000000003 /* MacBookmarkStore.swift in Sources */,
+				A1000012000000000000000C /* MacKeychainStore.swift in Sources */,
+				A1000012000000000000000D /* MacTrashService.swift in Sources */,
+				A10000120000000000000004 /* ContentView.swift in Sources */,
+				A10000120000000000000005 /* SidebarView.swift in Sources */,
+				A10000120000000000000006 /* FirstLaunchSetupView.swift in Sources */,
+				A10000120000000000000007 /* InventoryTableView.swift in Sources */,
+				A10000120000000000000008 /* InspectorView.swift in Sources */,
+				A10000120000000000000009 /* ActivityView.swift in Sources */,
+				A1000012000000000000000A /* SettingsView.swift in Sources */,
+				A1000012000000000000000B /* EmptyStateView.swift in Sources */,
+				A1000012000000000000000E /* ReviewQueueView.swift in Sources */,
+				A1000012000000000000000F /* ManualMatchSheet.swift in Sources */,
+				A10000120000000000000010 /* PlanDiffView.swift in Sources */,
+				A10000120000000000000011 /* DuplicatesView.swift in Sources */,
+				A10000120000000000000012 /* TrashConfirmationSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A10000040000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A10000040000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A10000040000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppConfig/Shelf.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AppConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.shelf.app;
+				PRODUCT_NAME = Shelf;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A10000040000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppConfig/Shelf.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AppConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.shelf.app;
+				PRODUCT_NAME = Shelf;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000050000000000000001 /* Build configuration list for PBXProject "Shelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000040000000000000001 /* Debug */,
+				A10000040000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000050000000000000002 /* Build configuration list for PBXNativeTarget "Shelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000040000000000000003 /* Debug */,
+				A10000040000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A10000080000000000000001 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ".";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000080000000000000002 /* ShelfCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000080000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = ShelfCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A10000010000000000000001 /* Project object */;
+}

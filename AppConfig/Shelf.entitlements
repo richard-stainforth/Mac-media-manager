@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  App Sandbox (com.apple.security.app-sandbox) is intentionally omitted by default
+  so Shelf.app can execute user-installed ffprobe binaries (such as /opt/homebrew/bin/ffprobe
+  or /usr/local/bin/ffprobe) directly via Process. See SPEC.md section 2.
+
+  Folder access is still persisted via security-scoped bookmarks, secrets belong
+  exclusively in macOS Keychain, and outbound HTTP traffic (Phase 2+) is restricted
+  to api.themoviedb.org and image.tmdb.org in RestrictedHTTPClient.
+
+  If you opt into App Sandbox for a separate build, add:
+    <key>com.apple.security.app-sandbox</key><true/>
+    <key>com.apple.security.files.user-selected.read-write</key><true/>
+    <key>com.apple.security.files.bookmarks.app-scope</key><true/>
+    <key>com.apple.security.network.client</key><true/>
+  and note that executing Homebrew/system ffprobe will require a user-selected
+  executable bookmark or falling back to extension/filename scanning.
+-->
+<dict/>
+</plist>
