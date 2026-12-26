@@ -315,7 +315,7 @@ struct PlanBuilderTests {
 
         let existingDestFile = try sandbox.writeFile("Movies/Old (2000)/Old (2000).mkv")
         let staleItem = makeVideoItem(
-            id: nil,
+            id: 1,
             root: env.moviesRoot,
             absolutePath: existingDestFile.path,
             classification: .movie,
@@ -326,7 +326,7 @@ struct PlanBuilderTests {
 
         let srcFile = try sandbox.writeFile("Source/Avatar (2009).mkv")
         let srcItem = makeVideoItem(
-            id: nil,
+            id: 2,
             root: env.sourceRoot,
             absolutePath: srcFile.path,
             classification: .movie,
@@ -354,10 +354,11 @@ struct PlanBuilderTests {
         #expect(updated.id == moviesID)
         #expect(updated.path == newMoviesDir)
 
-        let remainingForMoviesRoot = try await inventoryRepo.fetchMediaItems(rootID: moviesID)
+        let allRemaining = try await inventoryRepo.fetchMediaItems()
+        let remainingForMoviesRoot = allRemaining.filter { $0.rootID == moviesID }
         #expect(remainingForMoviesRoot.isEmpty)
 
-        let remainingForSourceRoot = try await inventoryRepo.fetchMediaItems(rootID: env.sourceRoot.id!)
+        let remainingForSourceRoot = allRemaining.filter { $0.rootID == env.sourceRoot.id! }
         #expect(remainingForSourceRoot.count == 1)
     }
 }
