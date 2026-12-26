@@ -191,7 +191,7 @@ public struct MetadataMatcher: Sendable {
             if let itemID = item.id {
                 try await inventoryRepository.deleteItemMatches(forMediaItemID: itemID, matchStatus: MatchStatus.candidate.rawValue)
                 try await inventoryRepository.deleteItemMatches(forMediaItemID: itemID, matchStatus: MatchStatus.autoAccepted.rawValue)
-                try await inventoryRepository.upsertItemMatches([
+                _ = try await inventoryRepository.upsertItemMatches([
                     makeItemMatchRecord(
                         mediaItemID: itemID,
                         candidate: accepted,
@@ -480,7 +480,7 @@ public struct MetadataMatcher: Sendable {
             if let itemID = item.id {
                 try await inventoryRepository.deleteItemMatches(forMediaItemID: itemID, matchStatus: MatchStatus.candidate.rawValue)
                 try await inventoryRepository.deleteItemMatches(forMediaItemID: itemID, matchStatus: MatchStatus.autoAccepted.rawValue)
-                try await inventoryRepository.upsertItemMatches([
+                _ = try await inventoryRepository.upsertItemMatches([
                     makeItemMatchRecord(
                         mediaItemID: itemID,
                         candidate: match,
@@ -683,7 +683,7 @@ public struct MetadataMatcher: Sendable {
         if let itemID = item.id {
             try await inventoryRepository.deleteItemMatches(forMediaItemID: itemID, matchStatus: MatchStatus.candidate.rawValue)
             try await inventoryRepository.deleteItemMatches(forMediaItemID: itemID, matchStatus: MatchStatus.autoAccepted.rawValue)
-            try await inventoryRepository.upsertItemMatches([
+            _ = try await inventoryRepository.upsertItemMatches([
                 makeItemMatchRecord(
                     mediaItemID: itemID,
                     candidate: resolvedCandidate,
@@ -923,7 +923,7 @@ public struct MetadataMatcher: Sendable {
                 rankOrder: index
             )
         }
-        try await inventoryRepository.upsertItemMatches(records)
+        _ = try await inventoryRepository.upsertItemMatches(records)
     }
 
     private func persistPinnedRecord(itemID: Int64, pin: PinnedMatch, overview: String? = nil) async throws {
@@ -952,7 +952,7 @@ public struct MetadataMatcher: Sendable {
             rankOrder: 0,
             matchedAt: pin.updatedAt
         )
-        try await inventoryRepository.upsertItemMatches([record])
+        _ = try await inventoryRepository.upsertItemMatches([record])
     }
 
     private func makeItemMatchRecord(

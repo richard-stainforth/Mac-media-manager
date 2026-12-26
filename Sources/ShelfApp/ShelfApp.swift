@@ -20,8 +20,9 @@ struct ShelfApp: App {
             ContentView(viewModel: viewModel)
                 .frame(minWidth: 940, minHeight: 580)
                 .task {
-                    appDelegate.onWillTerminate = { [weak viewModel] in
-                        viewModel?.releaseSecurityScopes()
+                    let currentViewModel = viewModel
+                    appDelegate.onWillTerminate = { [weak currentViewModel] in
+                        currentViewModel?.releaseSecurityScopes()
                     }
                     await viewModel.bootstrap()
                 }

@@ -1002,8 +1002,8 @@ final class AppViewModel {
             return
         }
 
-        let selectedMediaItemIDs = Set(
-            plan.operations.compactMap { op in
+        let selectedMediaItemIDs = Set<Int64>(
+            plan.operations.compactMap { op -> Int64? in
                 guard let id = op.id, targetIDs.contains(id) else { return nil }
                 return op.mediaItemID
             }
