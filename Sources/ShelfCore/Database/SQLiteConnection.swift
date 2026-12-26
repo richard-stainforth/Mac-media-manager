@@ -15,7 +15,7 @@ public enum SQLiteValue: Sendable, Equatable {
     case blob(Data)
 }
 
-public enum SQLiteError: Error, Sendable, Equatable, CustomStringConvertible {
+public enum SQLiteError: Error, LocalizedError, Sendable, Equatable, CustomStringConvertible {
     case openFailed(path: String, code: Int32, message: String)
     case closed
     case prepareFailed(sql: String, code: Int32, message: String)
@@ -24,6 +24,10 @@ public enum SQLiteError: Error, Sendable, Equatable, CustomStringConvertible {
     case columnTypeMismatch(column: String, expected: String, actual: SQLiteValue)
     case missingColumn(column: String)
     case transactionFailed(message: String)
+
+    public var errorDescription: String? {
+        description
+    }
 
     public var description: String {
         switch self {

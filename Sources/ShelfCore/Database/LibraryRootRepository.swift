@@ -91,6 +91,69 @@ public struct LibraryRootRepository: Sendable {
         )
     }
 
+    /// Replaces an existing root's path and bookmark in place, preserving its primary key so
+    /// historical `plan_operations.destination_root_id` foreign keys remain intact while clearing
+    /// stale scanned `media_items` and `companion_files` from the previous folder.
+    public func replaceRoot(id: Int64, with updated: LibraryRoot) async throws -> LibraryRoot {
+        let normalizedPath = Self.normalizePath(updated.path)
+        let roleRaw = updated.role.rawValue
+        let displayName = updated.displayName
+        let bookmarkData = updated.bookmarkData
+        let bookmarkStale = updated.bookmarkStale
+        let updatedAt = SQLiteDateCodec.string(from: updated.updatedAt)
+
+        return try await connection.withTransaction {
+            try await connection.execute(
+                "DELETE FROM media_items WHERE root_id = ?;",
+                bindings: [.integer(id)]
+            )
+            try await connection.execute(
+                "DELETE FROM companion_files WHERE root_id = ?;",
+                bindings: [.integer(id)]
+            )
+            try await connection.execute(
+                """
+                UPDATE library_roots
+                SET role = ?,
+                    display_name = ?,
+                    path = ?,
+                    bookmark_data = ?,
+                    bookmark_stale = ?,
+                    last_scanned_at = NULL,
+                    updated_at = ?
+                WHERE id = ?;
+                """,
+                bindings: [
+                    .text(roleRaw),
+                    .text(displayName),
+                    .text(normalizedPath),
+                    bookmarkData.map { .blob($0) } ?? .null,
+                    .integer(bookmarkStale ? 1 : 0),
+                    .text(updatedAt),
+                    .integer(id)
+                ]
+            )
+
+            let rows = try await connection.query(
+                """
+                SELECT id, role, display_name, path, bookmark_data, bookmark_stale,
+                       last_scanned_at, created_at, updated_at
+                FROM library_roots
+                WHERE id = ?;
+                """,
+                bindings: [.integer(id)]
+            )
+            guard let row = rows.first else {
+                throw SQLiteError.executionFailed(
+                    sql: "SELECT library_roots after replace",
+                    code: 0,
+                    message: "Replaced library root (id \(id)) could not be read back."
+                )
+            }
+            return try Self.decode(row)
+        }
+    }
+
     public func updateBookmark(id: Int64, data: Data?, isStale: Bool) async throws {
         let now = SQLiteDateCodec.string(from: Date())
         try await connection.execute(

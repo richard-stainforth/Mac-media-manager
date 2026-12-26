@@ -302,4 +302,62 @@ struct PlanBuilderTests {
         )
         #expect(plan.operations.isEmpty)
     }
+
+    @Test("Replacing destination root preserves plan_operations foreign key and clears stale items")
+    func replaceDestinationRootPreservesPlanHistoryAndClearsStaleItems() async throws {
+        let sandbox = try TempSandbox(prefix: "shelf-replace-root")
+        defer { sandbox.cleanup() }
+
+        let env = try await makeRoots(in: sandbox)
+        let rootRepo = LibraryRootRepository(connection: env.connection)
+        let inventoryRepo = MediaInventoryRepository(connection: env.connection)
+        let planRepo = PlanRepository(connection: env.connection)
+
+        let existingDestFile = try sandbox.writeFile("Movies/Old (2000)/Old (2000).mkv")
+        let staleItem = makeVideoItem(
+            id: nil,
+            root: env.moviesRoot,
+            absolutePath: existingDestFile.path,
+            classification: .movie,
+            title: "Old",
+            year: 2000
+        )
+        _ = try await inventoryRepo.upsertMediaItems([staleItem])
+
+        let srcFile = try sandbox.writeFile("Source/Avatar (2009).mkv")
+        let srcItem = makeVideoItem(
+            id: nil,
+            root: env.sourceRoot,
+            absolutePath: srcFile.path,
+            classification: .movie,
+            title: "Avatar",
+            year: 2009
+        )
+        let savedSrc = try await inventoryRepo.upsertMediaItems([srcItem])[0]
+
+        let plan = PlanBuilder().buildPlan(
+            items: [savedSrc],
+            roots: [env.sourceRoot, env.moviesRoot],
+            mode: .move
+        )
+        _ = try await planRepo.savePlan(plan)
+
+        let newMoviesDir = sandbox.path(for: "Movies-New")
+        let moviesID = try #require(env.moviesRoot.id)
+        let replacement = LibraryRoot(
+            id: moviesID,
+            role: .moviesDestination,
+            displayName: "Movies-New",
+            path: newMoviesDir
+        )
+        let updated = try await rootRepo.replaceRoot(id: moviesID, with: replacement)
+        #expect(updated.id == moviesID)
+        #expect(updated.path == newMoviesDir)
+
+        let remainingForMoviesRoot = try await inventoryRepo.fetchMediaItems(rootID: moviesID)
+        #expect(remainingForMoviesRoot.isEmpty)
+
+        let remainingForSourceRoot = try await inventoryRepo.fetchMediaItems(rootID: env.sourceRoot.id!)
+        #expect(remainingForSourceRoot.count == 1)
+    }
 }

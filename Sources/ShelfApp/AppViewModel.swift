@@ -392,14 +392,27 @@ final class AppViewModel {
     func setDestinationFolder(role: LibraryRootRole, url: URL) async {
         guard role.isDestination, let rootRepository else { return }
         do {
-            let newPath = url.standardizedFileURL.path
+            let standardized = url.standardizedFileURL
+            let newPath = standardized.path
             let existing = try await rootRepository.fetch(role: role)
-            for root in existing where root.path != newPath {
-                if let id = root.id {
-                    try await rootRepository.delete(id: id)
+            if let primary = existing.first, let primaryID = primary.id {
+                if primary.path == newPath {
+                    try await upsertRoot(url: standardized, role: role, via: rootRepository)
+                } else {
+                    let bookmarkData = try bookmarkStore.createBookmark(for: standardized)
+                    let updated = LibraryRoot(
+                        id: primaryID,
+                        role: role,
+                        displayName: standardized.lastPathComponent.isEmpty ? newPath : standardized.lastPathComponent,
+                        path: newPath,
+                        bookmarkData: bookmarkData,
+                        bookmarkStale: false
+                    )
+                    _ = try await rootRepository.replaceRoot(id: primaryID, with: updated)
                 }
+            } else {
+                try await upsertRoot(url: standardized, role: role, via: rootRepository)
             }
-            try await upsertRoot(url: url, role: role, via: rootRepository)
             try await reloadRootsAndSecurityScopes()
             try await reloadInventoryAndActivity()
             await logActivity(
