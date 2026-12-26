@@ -1083,9 +1083,9 @@ public struct FileScanner: Sendable {
     private static func statPath(_ path: String, followSymlinks: Bool) -> FileStat? {
         #if canImport(Darwin)
         var st = Darwin.stat()
-        let result = followSymlinks
-            ? path.withCString { Darwin.stat($0, &st) }
-            : path.withCString { Darwin.lstat($0, &st) }
+        let result: Int32 = followSymlinks
+            ? path.withCString { ptr in stat(ptr, &st) }
+            : path.withCString { ptr in lstat(ptr, &st) }
         #else
         var st = Glibc.stat()
         let result: Int32 = followSymlinks

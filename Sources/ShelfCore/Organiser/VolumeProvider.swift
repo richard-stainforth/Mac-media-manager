@@ -20,8 +20,8 @@ public struct LocalVolumeProvider: VolumeProvider, Sendable {
         while true {
             #if canImport(Darwin)
             var st = Darwin.stat()
-            let rc = candidate.withCString { ptr in
-                Darwin.stat(ptr, &st)
+            let rc: Int32 = candidate.withCString { ptr in
+                stat(ptr, &st)
             }
             if rc == 0 {
                 let isDirectory = (st.st_mode & mode_t(S_IFMT)) == mode_t(S_IFDIR)

@@ -407,7 +407,7 @@ public struct LocalFileSystem: FileSystemProtocol, Sendable {
     private static func fileMode(atPath path: String) -> mode_t? {
         #if canImport(Darwin)
         var st = Darwin.stat()
-        let rc = path.withCString { Darwin.lstat($0, &st) }
+        let rc: Int32 = path.withCString { ptr in lstat(ptr, &st) }
         #else
         var st = Glibc.stat()
         let rc: Int32 = path.withCString { ptr in lstat(ptr, &st) }
@@ -437,9 +437,9 @@ public struct LocalFileSystem: FileSystemProtocol, Sendable {
     private static func posixIdentity(atPath path: String, followSymlinks: Bool) -> FileIdentity? {
         #if canImport(Darwin)
         var st = Darwin.stat()
-        let rc = followSymlinks
-            ? path.withCString { Darwin.stat($0, &st) }
-            : path.withCString { Darwin.lstat($0, &st) }
+        let rc: Int32 = followSymlinks
+            ? path.withCString { ptr in stat(ptr, &st) }
+            : path.withCString { ptr in lstat(ptr, &st) }
         let seconds = Int64(st.st_mtimespec.tv_sec)
         let nanoseconds = Int64(st.st_mtimespec.tv_nsec)
         let device = UInt64(bitPattern: Int64(st.st_dev))
